@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 4: Form Design & Validation</title>
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+    <div class="form-container" role="main" aria-labelledby="form-title">
+        <!-- Form Header -->
+        <h1 id="form-title">📝 Registration Form</h1>
+        <p class="subtitle">Please fill in all required fields</p>
+        
+        <!-- ARIA Live Region for announcements -->
+        <div id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+        
+        <!-- ==========================================
+        THE FORM
+        ========================================== -->
+        <form id="registrationForm" novalidate>
+            
+            <!-- ==========================================
+            FIELD 1: NAME
+            ========================================== -->
+            <div class="form-group">
+                <label for="name">
+                    Full Name
+                    <span class="required" aria-hidden="true">*</span>
+                    <span class="sr-only">(required)</span>
+                </label>
+                <input 
+                    type="text" 
+                    id="name" 
+                    name="name" 
+                    placeholder="Enter your full name"
+                    required
+                    minlength="2"
+                    maxlength="50"
+                    autocomplete="name"
+                    aria-required="true"
+                    aria-describedby="name-error name-success name-hint"
+                    aria-invalid="false"
+                >
+                <div id="name-hint" class="hint-text">Must be 2-50 characters</div>
+                <div id="name-error" class="error-message" role="alert">
+                    Please enter a valid name (minimum 2 characters)
+                </div>
+                <div id="name-success" class="success-message">
+                    ✅ Name looks good!
+                </div>
+            </div>
+            
+            <!-- ==========================================
+            FIELD 2: EMAIL (With proper syntax validation)
+            ========================================== -->
+            <div class="form-group">
+                <label for="email">
+                    Email Address
+                    <span class="required" aria-hidden="true">*</span>
+                    <span class="sr-only">(required)</span>
+                </label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    placeholder="you@example.com"
+                    required
+                    autocomplete="email"
+                    aria-required="true"
+                    aria-describedby="email-error email-success email-hint"
+                    aria-invalid="false"
+                >
+                <div id="email-hint" class="hint-text">Must be a valid email format</div>
+                <div id="email-error" class="error-message" role="alert">
+                    Please enter a valid email address (e.g., name@domain.com)
+                </div>
+                <div id="email-success" class="success-message">
+                    ✅ Email format is valid!
+                </div>
+            </div>
+            
+            <!-- ==========================================
+            FIELD 3: PASSWORD (With Regex & Strength Meter)
+            ========================================== -->
+            <div class="form-group">
+                <label for="password">
+                    Password
+                    <span class="required" aria-hidden="true">*</span>
+                    <span class="sr-only">(required)</span>
+                </label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password" 
+                    placeholder="Create a strong password"
+                    required
+                    minlength="8"
+                    aria-required="true"
+                    aria-describedby="password-error password-success password-hint strength-text"
+                    aria-invalid="false"
+                >
+                <div id="password-hint" class="hint-text">Must be at least 8 characters</div>
+                
+                <!-- Password Strength Meter -->
+                <div class="strength-meter" role="img" aria-label="Password strength indicator">
+                    <span class="strength-label">Password Strength:</span>
+                    <div class="strength-bar">
+                        <div id="strengthBar" class="strength-fill" style="width: 0%; background: #e2e8f0;"></div>
+                    </div>
+                    <span id="strengthText" class="strength-text">None</span>
+                </div>
+                
+                <!-- Password Requirements Checklist -->
+                <div class="password-requirements" role="list" aria-label="Password requirements">
+                    <h4>🔬 Password Requirements:</h4>
+                    <ul id="requirementList">
+                        <li id="req-length" class="requirement-item" role="listitem">
+                            <span class="icon" aria-hidden="true">◻️</span>
+                            <span>At least 8 characters long</span>
+                        </li>
+                        <li id="req-uppercase" class="requirement-item" role="listitem">
+                            <span class="icon" aria-hidden="true">◻️</span>
+                            <span>At least one uppercase letter (A-Z)</span>
+                        </li>
+                        <li id="req-lowercase" class="requirement-item" role="listitem">
+                            <span class="icon" aria-hidden="true">◻️</span>
+                            <span>At least one lowercase letter (a-z)</span>
+                        </li>
+                        <li id="req-digit" class="requirement-item" role="listitem">
+                            <span class="icon" aria-hidden="true">◻️</span>
+                            <span>At least one digit (0-9)</span>
+                        </li>
+                        <li id="req-special" class="requirement-item" role="listitem">
+                            <span class="icon" aria-hidden="true">◻️</span>
+                            <span>At least one special character (#?!@$%^&*_)</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div id="password-error" class="error-message" role="alert">
+                    Password doesn't meet all requirements
+                </div>
+                <div id="password-success" class="success-message">
+                    ✅ Strong password!
+                </div>
+            </div>
+            
+            <!-- ==========================================
+            FIELD 4: CONFIRM PASSWORD
+            ========================================== -->
+            <div class="form-group">
+                <label for="confirmPassword">
+                    Confirm Password
+                    <span class="required" aria-hidden="true">*</span>
+                    <span class="sr-only">(required)</span>
+                </label>
+                <input 
+                    type="password" 
+                    id="confirmPassword" 
+                    name="confirmPassword" 
+                    placeholder="Confirm your password"
+                    required
+                    aria-required="true"
+                    aria-describedby="confirm-error confirm-success confirm-hint"
+                    aria-invalid="false"
+                >
+                <div id="confirm-hint" class="hint-text">Must match the password above</div>
+                <div id="confirm-error" class="error-message" role="alert">
+                    Passwords do not match
+                </div>
+                <div id="confirm-success" class="success-message">
+                    ✅ Passwords match!
+                </div>
+            </div>
+            
+            <!-- ==========================================
+            FIELD 5: AGE
+            ========================================== -->
+            <div class="form-group">
+                <label for="age">
+                    Age
+                    <span class="required" aria-hidden="true">*</span>
+                    <span class="sr-only">(required)</span>
+                </label>
+                <input 
+                    type="number" 
+                    id="age" 
+                    name="age" 
+                    placeholder="Enter your age"
+                    required
+                    min="18"
+                    max="120"
+                    aria-required="true"
+                    aria-describedby="age-error age-success age-hint"
+                    aria-invalid="false"
+                >
+                <div id="age-hint" class="hint-text">Must be between 18 and 120</div>
+                <div id="age-error" class="error-message" role="alert">
+                    You must be at least 18 years old
+                </div>
+                <div id="age-success" class="success-message">
+                    ✅ Age verified!
+                </div>
+            </div>
+            
+            <!-- ==========================================
+            SUBMIT BUTTON
+            ========================================== -->
+            <button type="submit" class="submit-btn" id="submitBtn">
+                Create Account
+            </button>
+            
+            <div class="form-footer">
+                <span>* Required fields</span>
+            </div>
+        </form>
+        
+        <!-- ==========================================
+        SUCCESS MESSAGE (hidden initially)
+        ========================================== -->
+        <div id="formSuccess" class="form-success" style="display: none;" role="status" aria-live="polite">
+            <h2>🎉 Registration Successful!</h2>
+            <p>Your account has been created.</p>
+            <p class="success-detail">📦 Data packaged as JSON and ready for transmission</p>
+        </div>
+    </div>
+
+    <script src="home.js"></script>
+</body>
+</html>

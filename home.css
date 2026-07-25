@@ -1,0 +1,382 @@
+/* ============================================
+   RESET & BASE STYLES
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* ============================================
+   SCREEN READER ONLY (Hidden visually)
+   ============================================ */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* ============================================
+   FORM CONTAINER
+   ============================================ */
+.form-container {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    padding: 40px;
+    max-width: 580px;
+    width: 100%;
+    transition: transform 0.3s ease;
+}
+
+.form-container:hover {
+    transform: translateY(-5px);
+}
+
+/* ============================================
+   HEADER STYLES
+   ============================================ */
+h1 {
+    color: #2d3748;
+    font-size: 28px;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.subtitle {
+    color: #718096;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+/* ============================================
+   FORM GROUP
+   ============================================ */
+.form-group {
+    margin-bottom: 24px;
+    position: relative;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+label .required {
+    color: #e53e3e;
+    margin-left: 2px;
+}
+
+/* ============================================
+   HINT TEXT
+   ============================================ */
+.hint-text {
+    font-size: 12px;
+    color: #718096;
+    margin-top: 4px;
+}
+
+/* ============================================
+   INPUT STYLES
+   ============================================ */
+input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    background: #f7fafc;
+    color: #2d3748;
+}
+
+input:focus {
+    outline: none;
+    border-color: #667eea;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+}
+
+input.success {
+    border-color: #48bb78;
+    background: #f0fff4;
+}
+
+input.error {
+    border-color: #fc8181;
+    background: #fff5f5;
+}
+
+/* ============================================
+   ERROR & SUCCESS MESSAGES
+   ============================================ */
+.error-message {
+    color: #e53e3e;
+    font-size: 13px;
+    margin-top: 6px;
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background: #fff5f5;
+    border-radius: 6px;
+    border-left: 3px solid #fc8181;
+}
+
+.error-message.visible {
+    display: flex;
+}
+
+.error-message::before {
+    content: "⚠️";
+    font-size: 14px;
+}
+
+.success-message {
+    color: #38a169;
+    font-size: 13px;
+    margin-top: 6px;
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background: #f0fff4;
+    border-radius: 6px;
+    border-left: 3px solid #48bb78;
+}
+
+.success-message.visible {
+    display: flex;
+}
+
+.success-message::before {
+    content: "✅";
+    font-size: 14px;
+}
+
+/* ============================================
+   PASSWORD STRENGTH METER
+   ============================================ */
+.strength-meter {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.strength-label {
+    font-size: 13px;
+    color: #4a5568;
+    font-weight: 500;
+}
+
+.strength-bar {
+    flex: 1;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 4px;
+    overflow: hidden;
+    min-width: 100px;
+}
+
+.strength-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: all 0.4s ease;
+}
+
+.strength-text {
+    font-size: 13px;
+    font-weight: 600;
+    min-width: 70px;
+    color: #4a5568;
+    transition: color 0.3s ease;
+}
+
+/* ============================================
+   PASSWORD REQUIREMENTS CHECKLIST
+   ============================================ */
+.password-requirements {
+    background: #f7fafc;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-top: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.password-requirements h4 {
+    color: #2d3748;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.password-requirements ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.requirement-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 0;
+    color: #4a5568;
+    font-size: 13px;
+    transition: all 0.3s ease;
+}
+
+.requirement-item .icon {
+    font-size: 16px;
+    min-width: 24px;
+    transition: all 0.3s ease;
+}
+
+.requirement-item.passed {
+    color: #38a169;
+}
+
+.requirement-item.passed .icon {
+    color: #48bb78;
+}
+
+.requirement-item.failed {
+    color: #e53e3e;
+}
+
+.requirement-item.failed .icon {
+    color: #fc8181;
+}
+
+/* ============================================
+   SUBMIT BUTTON
+   ============================================ */
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 8px;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ============================================
+   FORM FOOTER
+   ============================================ */
+.form-footer {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 13px;
+    color: #718096;
+}
+
+/* ============================================
+   SUCCESS STATE (after submission)
+   ============================================ */
+.form-success {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.form-success h2 {
+    color: #38a169;
+    margin-bottom: 10px;
+    font-size: 24px;
+}
+
+.form-success p {
+    color: #718096;
+    margin-bottom: 6px;
+}
+
+.form-success .success-detail {
+    font-size: 13px;
+    color: #4a5568;
+    background: #f7fafc;
+    padding: 8px 16px;
+    border-radius: 6px;
+    display: inline-block;
+    margin-top: 10px;
+    border: 1px solid #e2e8f0;
+}
+
+/* ============================================
+   SHAKE ANIMATION
+   ============================================ */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-10px); }
+    40% { transform: translateX(10px); }
+    60% { transform: translateX(-6px); }
+    80% { transform: translateX(6px); }
+}
+
+.form-container.shake {
+    animation: shake 0.5s ease;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 520px) {
+    .form-container {
+        padding: 24px;
+    }
+    
+    h1 {
+        font-size: 22px;
+    }
+    
+    .strength-meter {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .strength-bar {
+        min-width: 60px;
+    }
+    
+    .password-requirements {
+        padding: 10px 12px;
+    }
+}
