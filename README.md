@@ -74,10 +74,11 @@ A responsive registration form with:
 - Success and error messages
 - Modern user interface
 
-👩‍💻 Developed By
-Areeba Akram
+**👩‍💻 Developed By**
 
+Areeba Akram
 Frontend Developer | DecodeLabs Internship
 
-📄 License
+**📄 License**
+
 This project is developed for educational and learning purposes.
